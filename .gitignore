@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+# raw pulls can always be downloaded again
+data/raw/*
+!data/raw/.gitkeep
+# the database is rebuilt from the raw pulls
+*.duckdb
+*.duckdb.wal
