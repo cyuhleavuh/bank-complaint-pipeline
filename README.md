@@ -8,6 +8,8 @@ A data pipeline for a recurring business report: how many consumer complaints si
 
 > **Status: in development.** Every Thursday the pipeline downloads, cleans and checks the data, calculates the metrics and opens a review for approval. Approved reports appear in the dashboard. More weekly reports and a product-level view are next ([roadmap](#roadmap)).
 
+**[Open the live dashboard](https://bank-complaints.streamlit.app)** (it may take a minute to wake up)
+
 ![Dashboard showing Capital One's weekly complaints, analyst comment and main drivers](docs/dashboard.png)
 
 ## Business questions
