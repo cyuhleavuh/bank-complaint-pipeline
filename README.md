@@ -6,7 +6,7 @@ A data pipeline for a recurring business report: how many consumer complaints si
 
 **Python · pandas · SQL · DuckDB · Streamlit · Plotly · pytest · GitHub Actions**
 
-> **Status: in development.** Every Thursday the pipeline downloads, cleans and checks the data, calculates the metrics and opens a review for approval. Approved reports appear in the dashboard. More weekly reports and a product-level view are next ([roadmap](#roadmap)).
+> **Status: live, with scheduled weekly reports starting January 2027.** Every Thursday the pipeline downloads, cleans and checks the data, calculates the metrics and opens a review for approval. Approved reports appear in the dashboard. Product-level warnings are next ([roadmap](#roadmap)).
 
 **[Open the live dashboard](https://bank-complaints.streamlit.app)** (it may take a minute to wake up)
 
@@ -46,6 +46,8 @@ Charted as is, that week would show Bank of America with far more complaints tha
 
 **Design decision:** complaint volume is reported only for weeks that ended at least 15 days ago. Relief rates wait 60 days, the time a bank has to give a final response.
 
+**Tested and adjusted:** a second download one day later showed the December 7 week still growing, from 3,315 to 3,372 complaints, with Citi up 5%. The weekly run moved from Monday to Thursday, 18 days after the report week ends, to let late complaints arrive.
+
 ### One bank's spike was partly industry-wide
 
 Bank of America's complaints were 24% above normal in the week of October 19. Checking and savings accounts explained 50% of the increase, mostly under the issue "Managing an account". The other five banks were also 7% to 18% above normal that week, so the review summary always shows a bank next to its peers.
@@ -70,15 +72,17 @@ Only 172 of the 144,027 complaints received a late response. The measure works b
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[CFPB API] --> B[Extract<br/>52 weeks, 6 banks]
-    B --> C[Clean<br/>and validate]
-    C --> D[(DuckDB)]
-    D --> E[SQL metrics<br/>and checks]
-    E --> R[Review<br/>summary]
-    R --> F{Analyst<br/>approval}
-    F --> P[Published<br/>reports]
-    P --> G[Dashboard]
+flowchart TB
+    subgraph auto["Automatic, every Thursday"]
+        direction LR
+        A["Download<br/>52 weeks, 6 banks"] --> B["Clean, validate<br/>load to DuckDB"]
+        B --> C["SQL metrics<br/>and checks"] --> D["Review<br/>summary"]
+    end
+    subgraph person["Analyst review"]
+        direction LR
+        E["Check warnings,<br/>write comment"] --> F{"Approve?"} --> G["Published report<br/>and dashboard"]
+    end
+    auto --> person
 ```
 
 - **A person approves every report.** A scheduled GitHub Actions job opens a pull request with the review summary. The analyst checks the warnings, writes a comment and merges it to publish. A check fails if the comment is missing.
@@ -95,8 +99,8 @@ flowchart LR
 ├── app.py                  Streamlit dashboard
 ├── data/raw/               Downloaded files (not stored in Git)
 ├── notebooks/
-│   ├── 02_explore.ipynb    Data exploration and cleaning decisions
-│   └── 03_metrics.ipynb    Metric development and findings
+│   ├── 01_explore.ipynb    Data exploration and cleaning decisions
+│   └── 02_metrics.ipynb    Metric development and findings
 ├── reports/                One folder per report week
 ├── sql/                    Volume, driver, relief and timeliness queries
 ├── src/

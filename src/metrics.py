@@ -1,4 +1,4 @@
-"""Stage 3: run every query in the sql folder for the current report week."""
+"""Run every query in the sql folder for the current report week."""
 from datetime import date
 
 import duckdb

@@ -1,4 +1,4 @@
-"""Stage 1 check: complaints per bank per week from the newest download.
+"""Quick check: complaints per bank per week from the newest download.
 
 Look at the last two weeks. The drop is late reporting, not good news.
 Run from the project folder:  python src/first_look.py

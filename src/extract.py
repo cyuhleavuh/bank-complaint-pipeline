@@ -1,4 +1,4 @@
-"""Stage 1: download raw complaints from the CFPB, one file per bank.
+"""Download raw complaints from the CFPB, one file per bank.
 
 Run from the project folder:
     python src/extract.py              (the last 12 weeks)

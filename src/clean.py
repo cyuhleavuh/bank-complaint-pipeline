@@ -1,4 +1,4 @@
-"""Stage 2: clean the newest raw download and store it in DuckDB.
+"""Clean the newest raw download and store it in DuckDB.
 
 Run from the project folder:  python src/clean.py
 Running it twice is safe: the weeks in the download replace the stored ones.
@@ -28,7 +28,7 @@ COLUMN_NAMES = {
 
 
 def clean(raw: pd.DataFrame) -> pd.DataFrame:
-    """Apply the cleaning rules decided in notebooks/02_explore.ipynb."""
+    """Apply the cleaning rules decided in notebooks/01_explore.ipynb."""
     # "Company public response" is left out: some banks never fill it in.
     df = raw[list(COLUMN_NAMES)].rename(columns=COLUMN_NAMES)
 
