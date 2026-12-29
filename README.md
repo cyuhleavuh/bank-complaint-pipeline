@@ -17,6 +17,8 @@ The report is designed for a bank's customer experience or compliance team:
 
 **Banks covered:** Bank of America, Capital One, Chase, Citi, U.S. Bank and Wells Fargo.
 
+**See a sample:** [weekly review](reports/2026-12-07/summary.md) and [analyst comment](reports/2026-12-07/comment.md) for December 7 to 13, 2026.
+
 ## Findings so far
 
 *Based on 144,027 complaints received December 29, 2025 to December 27, 2026, downloaded December 28, 2026.*
