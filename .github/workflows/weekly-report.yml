@@ -1,0 +1,86 @@
+name: Weekly report
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"  # Mondays, 14:17 UTC (9:17 am Eastern in winter)
+  workflow_dispatch:       # adds a "Run workflow" button
+    inputs:
+      rebuild:
+        description: Rebuild a week that is already published
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: weekly-report  # never run two at once
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REBUILD: ${{ inputs.rebuild || false }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Decide which week to report
+        id: week
+        run: |
+          week=$(python src/extract.py --show-week)
+          branch="report/$week"
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+          if [ -d "reports/$week" ] && [ "$REBUILD" != "true" ]; then
+            echo "::notice::The week of $week is already published. Nothing to do."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git ls-remote --heads origin "$branch")" ]; then
+            echo "::notice::The week of $week is already waiting for review."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download, clean, check and summarize
+        if: steps.week.outputs.needed == 'true'
+        run: |
+          python src/extract.py --weeks 52
+          python src/clean.py
+          python src/review.py
+
+      - name: Open a pull request for review
+        if: steps.week.outputs.needed == 'true'
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+          BRANCH: ${{ steps.week.outputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add reports
+          if git diff --cached --quiet; then
+            echo "::notice::The numbers have not changed. Nothing to review."
+            exit 0
+          fi
+          git commit -m "Add weekly report for $WEEK"
+          git push origin "$BRANCH"
+          gh pr create \
+            --title "Weekly report: week of $WEEK" \
+            --body-file "reports/$WEEK/summary.md" \
+            --base main \
+            --head "$BRANCH" \
+            --assignee "$GITHUB_REPOSITORY_OWNER"

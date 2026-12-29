@@ -70,9 +70,16 @@ def check(csv_text: str, company: str) -> pd.DataFrame:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--weeks", type=int, default=config.WEEKS_TO_PULL)
+    parser.add_argument(
+        "--show-week", action="store_true", help="print the report week and stop"
+    )
     args = parser.parse_args()
 
     today = date.today()
+    if args.show_week:
+        print(report_week(today)[0])
+        return
+
     end = last_sunday(today)
     start = end - timedelta(days=7 * args.weeks - 1)
     out_dir = config.RAW_DIR / f"pulled_{today.isoformat()}"

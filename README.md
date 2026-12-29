@@ -1,10 +1,12 @@
 # Weekly Bank Complaint Pipeline
 
+[![Tests](https://github.com/cyuhleavuh/bank-complaint-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/cyuhleavuh/bank-complaint-pipeline/actions/workflows/tests.yml)
+
 A data pipeline for a recurring business report: how many consumer complaints six major US banks receive each week, what is driving changes, and how the banks respond. It uses live public data from the Consumer Financial Protection Bureau (CFPB).
 
-**Python · pandas · SQL · DuckDB · pytest**
+**Python · pandas · SQL · DuckDB · pytest · GitHub Actions**
 
-> **Status: in development.** The pipeline downloads, cleans and checks the data, calculates the weekly metrics and writes a review summary. Scheduling, the approval step and the dashboard are next ([roadmap](#roadmap)).
+> **Status: in development.** Every Monday the pipeline downloads, cleans and checks the data, calculates the metrics and opens a review for approval. The dashboard is next ([roadmap](#roadmap)).
 
 ## Business questions
 
@@ -65,18 +67,20 @@ Only 172 of the 144,027 complaints received a late response. The measure works b
 
 ```mermaid
 flowchart LR
-    A[CFPB API] --> B[Extract<br/>12 weeks, 6 banks]
+    A[CFPB API] --> B[Extract<br/>52 weeks, 6 banks]
     B --> C[Clean<br/>and validate]
     C --> D[(DuckDB)]
     D --> E[SQL metrics<br/>and checks]
     E --> R[Review<br/>summary]
-    R -.-> F{Analyst<br/>approval}
-    F -.-> G[Dashboard<br/>and archive]
+    R --> F{Analyst<br/>approval}
+    F --> P[Published<br/>reports]
+    P -.-> G[Dashboard]
 ```
 
 *Solid lines are built. Dotted lines are planned.*
 
-- **Late data is handled.** Each run downloads the last 12 weeks again, so late complaints and final responses replace earlier versions.
+- **A person approves every report.** A scheduled GitHub Actions job opens a pull request with the review summary. The analyst checks the warnings, writes a comment and merges it to publish. A check fails if the comment is missing.
+- **Late data is handled.** Each scheduled run downloads the last 52 weeks again, so late complaints and final responses replace earlier versions.
 - **Runs are repeatable.** Running the pipeline twice gives the same result, with no duplicate rows.
 - **Bad data stops the run.** The pipeline raises an error for missing columns, duplicate IDs, a missing bank or an unrecognized response type.
 - **Checks come in two levels.** A failed check stops the report. A warning, such as unusual volume or a new complaint category, is passed to the analyst.
@@ -85,6 +89,7 @@ flowchart LR
 ## Project structure
 
 ```
+├── .github/workflows/      Weekly schedule and automated tests
 ├── data/raw/               Downloaded files (not stored in Git)
 ├── notebooks/
 │   ├── 02_explore.ipynb    Data exploration and cleaning decisions
@@ -128,8 +133,8 @@ Results will differ slightly from those above, because the CFPB updates the data
 - [x] Clean, validate and store in DuckDB
 - [x] Weekly metrics in SQL, with automated checks
 - [x] Weekly review summary
-- [ ] Scheduled weekly runs with GitHub Actions
-- [ ] Analyst review and approval before publishing
+- [x] Scheduled weekly runs with GitHub Actions
+- [x] Analyst review and approval before publishing
 - [ ] Streamlit dashboard with trends, peer comparison and an archive
 
 ## Data notes
