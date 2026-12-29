@@ -2,7 +2,9 @@ name: Weekly report
 
 on:
   schedule:
-    - cron: "17 14 * * 1"  # Mondays, 14:17 UTC (9:17 am Eastern in winter)
+    # Thursdays, 14:17 UTC (9:17 am Eastern in winter). The report week ended 18
+    # days earlier, so complaints published right at 15 days have time to arrive.
+    - cron: "17 14 * * 4"
   workflow_dispatch:       # adds a "Run workflow" button
     inputs:
       rebuild:

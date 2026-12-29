@@ -4,9 +4,11 @@
 
 A data pipeline for a recurring business report: how many consumer complaints six major US banks receive each week, what is driving changes, and how the banks respond. It uses live public data from the Consumer Financial Protection Bureau (CFPB).
 
-**Python · pandas · SQL · DuckDB · pytest · GitHub Actions**
+**Python · pandas · SQL · DuckDB · Streamlit · Plotly · pytest · GitHub Actions**
 
-> **Status: in development.** Every Monday the pipeline downloads, cleans and checks the data, calculates the metrics and opens a review for approval. The dashboard is next ([roadmap](#roadmap)).
+> **Status: in development.** Every Thursday the pipeline downloads, cleans and checks the data, calculates the metrics and opens a review for approval. Approved reports appear in the dashboard. More weekly reports and a product-level view are next ([roadmap](#roadmap)).
+
+![Dashboard showing Capital One's weekly complaints, analyst comment and main drivers](docs/dashboard.png)
 
 ## Business questions
 
@@ -74,10 +76,8 @@ flowchart LR
     E --> R[Review<br/>summary]
     R --> F{Analyst<br/>approval}
     F --> P[Published<br/>reports]
-    P -.-> G[Dashboard]
+    P --> G[Dashboard]
 ```
-
-*Solid lines are built. Dotted lines are planned.*
 
 - **A person approves every report.** A scheduled GitHub Actions job opens a pull request with the review summary. The analyst checks the warnings, writes a comment and merges it to publish. A check fails if the comment is missing.
 - **Late data is handled.** Each scheduled run downloads the last 52 weeks again, so late complaints and final responses replace earlier versions.
@@ -90,6 +90,7 @@ flowchart LR
 
 ```
 ├── .github/workflows/      Weekly schedule and automated tests
+├── app.py                  Streamlit dashboard
 ├── data/raw/               Downloaded files (not stored in Git)
 ├── notebooks/
 │   ├── 02_explore.ipynb    Data exploration and cleaning decisions
@@ -103,7 +104,9 @@ flowchart LR
 │   ├── clean.py            Cleans, validates and loads into DuckDB
 │   ├── metrics.py          Runs the SQL for the current report week
 │   ├── checks.py           Automated checks on the weekly numbers
-│   └── review.py           Writes the weekly review summary
+│   ├── review.py           Writes the weekly review summary
+│   ├── report_data.py      Loads approved reports for the dashboard
+│   └── charts.py           Dashboard charts
 ├── tests/                  Automated tests
 └── requirements.txt
 ```
@@ -123,6 +126,8 @@ python src/extract.py --weeks 52
 python src/clean.py
 python src/review.py
 python -m pytest
+
+streamlit run app.py             # open the dashboard
 ```
 
 Results will differ slightly from those above, because the CFPB updates the database daily.
@@ -135,7 +140,9 @@ Results will differ slightly from those above, because the CFPB updates the data
 - [x] Weekly review summary
 - [x] Scheduled weekly runs with GitHub Actions
 - [x] Analyst review and approval before publishing
-- [ ] Streamlit dashboard with trends, peer comparison and an archive
+- [x] Streamlit dashboard with trends, peer comparison and an archive
+- [ ] Four consecutive weekly reports
+- [ ] Product-level trends and warnings
 
 ## Data notes
 
