@@ -234,68 +234,68 @@ week_start,bank,complaints,normal,pct_vs_normal,is_warning
 2026-09-21,U.S. Bank,161,140.5,14.6,False
 2026-09-21,Wells Fargo,431,403.6,6.8,False
 2026-09-28,Bank of America,484,469.4,3.1,False
-2026-09-28,Capital One,758,733.0,3.4,False
+2026-09-28,Capital One,757,733.0,3.3,False
 2026-09-28,Chase,553,521.1,6.1,False
 2026-09-28,Citi,495,485.5,2.0,False
 2026-09-28,U.S. Bank,158,143.4,10.2,False
 2026-09-28,Wells Fargo,406,407.6,-0.4,False
 2026-10-05,Bank of America,491,473.0,3.8,False
-2026-10-05,Capital One,740,740.1,-0.0,False
+2026-10-05,Capital One,740,740.0,0.0,False
 2026-10-05,Chase,533,528.4,0.9,False
 2026-10-05,Citi,531,490.8,8.2,False
 2026-10-05,U.S. Bank,178,148.9,19.6,False
 2026-10-05,Wells Fargo,441,408.1,8.1,False
 2026-10-12,Bank of America,500,475.1,5.2,False
-2026-10-12,Capital One,775,743.9,4.2,False
+2026-10-12,Capital One,776,743.8,4.3,False
 2026-10-12,Chase,607,531.3,14.3,False
 2026-10-12,Citi,552,495.0,11.5,False
 2026-10-12,U.S. Bank,170,154.1,10.3,False
-2026-10-12,Wells Fargo,457,411.5,11.1,False
-2026-10-19,Bank of America,594,479.5,23.9,True
+2026-10-12,Wells Fargo,461,411.5,12.0,False
+2026-10-19,Bank of America,595,479.5,24.1,True
 2026-10-19,Capital One,797,747.5,6.6,False
 2026-10-19,Chase,626,538.3,16.3,False
-2026-10-19,Citi,593,502.1,18.1,False
+2026-10-19,Citi,594,502.1,18.3,False
 2026-10-19,U.S. Bank,181,157.9,14.6,False
-2026-10-19,Wells Fargo,482,417.6,15.4,False
-2026-10-26,Bank of America,508,494.0,2.8,False
-2026-10-26,Capital One,796,753.6,5.6,False
+2026-10-19,Wells Fargo,482,418.1,15.3,False
+2026-10-26,Bank of America,508,494.1,2.8,False
+2026-10-26,Capital One,795,753.6,5.5,False
 2026-10-26,Chase,544,550.0,-1.1,False
-2026-10-26,Citi,565,518.3,9.0,False
+2026-10-26,Citi,565,518.4,9.0,False
 2026-10-26,U.S. Bank,155,161.4,-4.0,False
-2026-10-26,Wells Fargo,440,424.9,3.6,False
-2026-11-02,Bank of America,536,497.5,7.7,False
-2026-11-02,Capital One,805,764.3,5.3,False
+2026-10-26,Wells Fargo,439,425.4,3.2,False
+2026-11-02,Bank of America,535,497.6,7.5,False
+2026-11-02,Capital One,804,764.1,5.2,False
 2026-11-02,Chase,597,550.0,8.5,False
-2026-11-02,Citi,593,528.0,12.3,False
+2026-11-02,Citi,593,528.1,12.3,False
 2026-11-02,U.S. Bank,171,161.4,6.0,False
-2026-11-02,Wells Fargo,474,428.6,10.6,False
+2026-11-02,Wells Fargo,474,429.0,10.5,False
 2026-11-09,Bank of America,503,505.8,-0.5,False
-2026-11-09,Capital One,781,774.8,0.8,False
+2026-11-09,Capital One,781,774.5,0.8,False
 2026-11-09,Chase,562,567.4,-0.9,False
-2026-11-09,Citi,604,543.4,11.2,False
+2026-11-09,Citi,607,543.5,11.7,False
 2026-11-09,U.S. Bank,141,165.4,-14.7,False
-2026-11-09,Wells Fargo,420,441.9,-5.0,False
+2026-11-09,Wells Fargo,420,442.3,-5.0,False
 2026-11-16,Bank of America,552,511.8,7.9,False
-2026-11-16,Capital One,818,777.9,5.2,False
+2026-11-16,Capital One,818,777.6,5.2,False
 2026-11-16,Chase,597,572.3,4.3,False
-2026-11-16,Citi,580,556.1,4.3,False
+2026-11-16,Citi,580,556.6,4.2,False
 2026-11-16,U.S. Bank,150,164.4,-8.7,False
-2026-11-16,Wells Fargo,465,443.9,4.8,False
+2026-11-16,Wells Fargo,465,444.3,4.7,False
 2026-11-23,Bank of America,511,521.0,-1.9,False
-2026-11-23,Capital One,672,783.8,-14.3,False
-2026-11-23,Chase,512,577.4,-11.3,False
-2026-11-23,Citi,505,564.1,-10.5,False
+2026-11-23,Capital One,677,783.5,-13.6,False
+2026-11-23,Chase,513,577.4,-11.1,False
+2026-11-23,Citi,506,564.6,-10.4,False
 2026-11-23,U.S. Bank,157,163.0,-3.7,False
-2026-11-23,Wells Fargo,404,448.1,-9.8,False
-2026-11-30,Bank of America,622,524.4,18.6,False
-2026-11-30,Capital One,884,773.0,14.4,False
-2026-11-30,Chase,646,572.3,12.9,False
-2026-11-30,Citi,639,565.4,13.0,False
-2026-11-30,U.S. Bank,197,162.9,21.0,True
-2026-11-30,Wells Fargo,509,447.9,13.6,False
-2026-12-07,Bank of America,573,540.8,6.0,False
-2026-12-07,Capital One,920,791.0,16.3,False
-2026-12-07,Chase,602,586.4,2.7,False
-2026-12-07,Citi,537,578.9,-7.2,False
-2026-12-07,U.S. Bank,162,165.3,-2.0,False
-2026-12-07,Wells Fargo,521,456.4,14.2,False
+2026-11-23,Wells Fargo,405,448.5,-9.7,False
+2026-11-30,Bank of America,623,524.4,18.8,False
+2026-11-30,Capital One,881,773.5,13.9,False
+2026-11-30,Chase,646,572.4,12.9,False
+2026-11-30,Citi,641,566.0,13.3,False
+2026-11-30,U.S. Bank,203,162.9,24.6,True
+2026-11-30,Wells Fargo,509,448.4,13.5,False
+2026-12-07,Bank of America,572,540.9,5.8,False
+2026-12-07,Capital One,922,791.1,16.5,False
+2026-12-07,Chase,622,586.5,6.1,False
+2026-12-07,Citi,564,579.8,-2.7,False
+2026-12-07,U.S. Bank,165,166.0,-0.6,False
+2026-12-07,Wells Fargo,527,456.9,15.3,False
