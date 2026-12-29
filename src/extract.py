@@ -20,9 +20,11 @@ def last_sunday(today: date) -> date:
     return today - timedelta(days=today.weekday() + 1)
 
 
-def report_week(today: date) -> tuple[date, date]:
+def report_week(
+    today: date, lag_days: int = config.REPORT_LAG_DAYS
+) -> tuple[date, date]:
     """Newest Monday-Sunday week old enough to be treated as complete."""
-    cutoff = today - timedelta(days=config.REPORT_LAG_DAYS)
+    cutoff = today - timedelta(days=lag_days)
     end = cutoff - timedelta(days=(cutoff.weekday() + 1) % 7)
     return end - timedelta(days=6), end
 

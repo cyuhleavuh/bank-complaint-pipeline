@@ -4,7 +4,7 @@ A data pipeline for a recurring business report: how many consumer complaints si
 
 **Python · pandas · SQL · DuckDB · pytest**
 
-> **Status: in development.** Extraction, cleaning, validation and storage are working. Metrics, scheduling, the approval step and the dashboard are next ([roadmap](#roadmap)).
+> **Status: in development.** The pipeline downloads, cleans and checks the data, calculates the weekly metrics and writes a review summary. Scheduling, the approval step and the dashboard are next ([roadmap](#roadmap)).
 
 ## Business questions
 
@@ -38,18 +38,22 @@ Charted as is, that week would show Bank of America with far more complaints tha
 
 **Design decision:** complaint volume is reported only for weeks that ended at least 15 days ago. Relief rates wait 60 days, the time a bank has to give a final response.
 
+### One bank's spike was partly industry-wide
+
+Bank of America's complaints were 24% above normal in the week of October 19. Checking and savings accounts explained 50% of the increase, mostly under the issue "Managing an account". The other five banks were also 7% to 18% above normal that week, so the review summary always shows a bank next to its peers.
+
 ### Relief rates vary widely between banks
 
 | Bank | Closed with relief |
 |---|---:|
-| Citi | 43.8% |
-| Bank of America | 30.3% |
-| U.S. Bank | 30.1% |
-| Wells Fargo | 20.3% |
-| Capital One | 16.6% |
-| Chase | 16.1% |
+| Citi | 44.1% |
+| Bank of America | 30.4% |
+| U.S. Bank | 29.5% |
+| Wells Fargo | 20.9% |
+| Capital One | 16.9% |
+| Chase | 15.7% |
 
-*Monetary or non-monetary relief, as a share of complaints with a final response. The banks have different product mixes, so this is not a like-for-like ranking.*
+*Monetary or non-monetary relief, as a share of complaints with a final response, for complaints received through October 25, 2026. The banks have different product mixes, so this is not a like-for-like ranking.*
 
 ### Timeliness is a poor headline metric
 
@@ -62,8 +66,9 @@ flowchart LR
     A[CFPB API] --> B[Extract<br/>12 weeks, 6 banks]
     B --> C[Clean<br/>and validate]
     C --> D[(DuckDB)]
-    D -.-> E[Weekly metrics<br/>and checks]
-    E -.-> F{Analyst<br/>approval}
+    D --> E[SQL metrics<br/>and checks]
+    E --> R[Review<br/>summary]
+    R -.-> F{Analyst<br/>approval}
     F -.-> G[Dashboard<br/>and archive]
 ```
 
@@ -72,6 +77,7 @@ flowchart LR
 - **Late data is handled.** Each run downloads the last 12 weeks again, so late complaints and final responses replace earlier versions.
 - **Runs are repeatable.** Running the pipeline twice gives the same result, with no duplicate rows.
 - **Bad data stops the run.** The pipeline raises an error for missing columns, duplicate IDs, a missing bank or an unrecognized response type.
+- **Checks come in two levels.** A failed check stops the report. A warning, such as unusual volume or a new complaint category, is passed to the analyst.
 - **Outages are expected.** Downloads retry automatically and pause between requests to respect the site's rate limit.
 
 ## Project structure
@@ -79,12 +85,18 @@ flowchart LR
 ```
 ├── data/raw/               Downloaded files (not stored in Git)
 ├── notebooks/
-│   └── 02_explore.ipynb    Data exploration and cleaning decisions
+│   ├── 02_explore.ipynb    Data exploration and cleaning decisions
+│   └── 03_metrics.ipynb    Metric development and findings
+├── reports/                One folder per report week
+├── sql/                    Volume, driver, relief and timeliness queries
 ├── src/
-│   ├── config.py           Banks, waiting periods and category labels
+│   ├── config.py           Banks, waiting periods and thresholds
 │   ├── extract.py          Downloads complaints from the CFPB API
 │   ├── first_look.py       Quick summary of a new download
-│   └── clean.py            Cleans, validates and loads into DuckDB
+│   ├── clean.py            Cleans, validates and loads into DuckDB
+│   ├── metrics.py          Runs the SQL for the current report week
+│   ├── checks.py           Automated checks on the weekly numbers
+│   └── review.py           Writes the weekly review summary
 ├── tests/                  Automated tests
 └── requirements.txt
 ```
@@ -102,6 +114,7 @@ pip install -r requirements.txt
 
 python src/extract.py --weeks 52
 python src/clean.py
+python src/review.py
 python -m pytest
 ```
 
@@ -111,7 +124,8 @@ Results will differ slightly from those above, because the CFPB updates the data
 
 - [x] Extract data from the CFPB API
 - [x] Clean, validate and store in DuckDB
-- [ ] Weekly metrics in SQL, with automated checks
+- [x] Weekly metrics in SQL, with automated checks
+- [x] Weekly review summary
 - [ ] Scheduled weekly runs with GitHub Actions
 - [ ] Analyst review and approval before publishing
 - [ ] Streamlit dashboard with trends, peer comparison and an archive

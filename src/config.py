@@ -20,6 +20,18 @@ COMPANIES = {
 # Only report on a week once it has been over for at least this many days.
 REPORT_LAG_DAYS = 15
 
+# Banks have up to 60 days to give a final response, so relief rates wait longer.
+RELIEF_LAG_DAYS = 60
+
+# Warn when a bank is more than this percent above or below its normal week.
+WARNING_PCT = 20
+
+# Warn when an earlier week has changed by more than this percent since the last report.
+REVISION_PCT = 5
+
+# Warn when a bank's on-time response rate for the week falls below this percent.
+MIN_TIMELY_PCT = 98
+
 # Every run downloads this many weeks again, to pick up late rows and changes.
 # 12 weeks leaves time for "In progress" complaints to get a final response.
 WEEKS_TO_PULL = 12
@@ -33,6 +45,8 @@ PAUSE_SECONDS = 10
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 RAW_DIR = DATA_DIR / "raw"
 DB_PATH = DATA_DIR / "complaints.duckdb"
+SQL_DIR = DATA_DIR.parent / "sql"
+REPORTS_DIR = DATA_DIR.parent / "reports"  # one folder per report week
 
 # If the CFPB renames or removes one of these, the run stops with a clear error.
 EXPECTED_COLUMNS = [

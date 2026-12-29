@@ -9,3 +9,4 @@ data/raw/*
 # the database is rebuilt from the raw pulls
 *.duckdb
 *.duckdb.wal
+notebooks/scratch.ipynb
